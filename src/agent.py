@@ -100,8 +100,9 @@ def dispatch_tool(name: str, inputs: dict[str, Any]) -> str:
 
 
 # --- Agentic loop ---
-def run_agent(user_message: str, verbose: bool = True) -> str:
-    messages = [{"role": "user", "content": user_message}]
+def run_agent(user_message: str, verbose: bool = True, history: list[dict] | None = None) -> str:
+    messages = list(history) if history else []
+    messages.append({"role": "user", "content": user_message})
     system = (
         "You are a helpful assistant with access to tools. "
         "Use tools when they improve accuracy. Think step by step."
